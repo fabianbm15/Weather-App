@@ -12,7 +12,6 @@
 
 # KDE directory preferences
 .directory
-api/node_modules
 
 # Linux trash folder which might appear on any partition or disk
 .Trash-*
@@ -80,3 +79,14 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/windows,linux,macos,dotenv
+### App (Vite + Vercel) ###
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+.vercel
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.tsbuildinfo

@@ -1,57 +1,53 @@
-# Weather-App
-
-![image](https://github.com/fabianbm15/Weather-App/assets/115187369/2334f272-7815-4dd1-a4c2-fe657fa5e829)
+# Weather-App · Clima
 
 ## Descripción
 
-Weather-App es un proyecto que tiene como objetivo mostrar el clima de diferentes ciudades. La aplicación permite a los usuarios buscar ciudades y ver detalles del clima actual, así como guardar ciudades como favoritas.
+Weather-App muestra el clima de cualquier ciudad con un diseño de cielo animado y tarjetas de vidrio: el estado actual, el pronóstico por horas y de 5 días, la calidad del aire, el sol, la luna y un mapa del clima. Las ciudades se pueden guardar para volver a ellas rápido.
 
-El proyecto se ha desarrollado utilizando tecnologías tanto en el frontend como en el backend.
+## Demo
+
+Puedes ver una demostración en vivo de la aplicación aquí: [deploy](https://weather-app-fabian.vercel.app/)
 
 ## Funcionalidades
 
-- Búsqueda de ciudades: Los usuarios podrán buscar ciudades por su nombre y obtener información sobre el clima actual de cada una.
+- Búsqueda de ciudades con sugerencias y detección de tu ubicación.
+- Clima actual con un fondo animado que cambia según el clima y la hora (lluvia, tormenta, nieve, niebla, noche estrellada…).
+- Pronóstico cada 3 horas y para los próximos días, con mínimas y máximas.
+- Viento, humedad, sensación térmica, presión, visibilidad, nubosidad, lluvia, sol y fase lunar.
+- Calidad del aire (escala OpenWeather 1–5) con sus contaminantes.
+- Mapa con capas de lluvia, nubes, temperatura y viento.
+- Ciudades guardadas y cambio entre °C y °F (se recuerdan en el navegador).
+- Modo de ejemplo con datos simulados si el servidor no responde.
 
-- Detalles del clima: Al seleccionar una ciudad, se mostrará información detallada sobre el clima, como la temperatura, la humedad, la velocidad del viento, etc.
+## Tecnologías
 
-- Ciudades favoritas: Los usuarios podrán guardar ciudades como favoritas para acceder rápidamente a la información del clima de esas ubicaciones.
+- React 18 + TypeScript + Vite.
+- Datos de [OpenWeatherMap](https://openweathermap.org) (solo APIs del plan gratuito).
+- Una función serverless de Vercel (`api/owm.ts`) que agrega la API key del lado del servidor, para que nunca llegue al navegador.
 
-## Demo
-Puedes ver una demostración en vivo de la aplicación aquí: [deploy](https://weather-app-fabian.vercel.app/)
+## Estructura
 
-
-## Tecnologías utilizadas
-
-### Frontend
-
-- TypeScript, HTML, CSS, React, Redux, Leaflet, MUI.
-
-### Backend
-
-- JavaScript, Node.js, Express.
+```
+api/            Proxy hacia OpenWeatherMap (función de Vercel + lógica compartida en _owm.ts)
+src/lib/        Datos del clima, íconos, escena animada y cálculo de la vista
+src/components/ Componentes de la página
+vercel.json     Reescribe /api/owm/* hacia la función
+```
 
 ## Instalación y ejecución
 
-A continuación, se detallan los pasos para la instalación y ejecución del proyecto:
+1. Clonar el repositorio: `git clone https://github.com/fabianbm15/Weather-App.git`
+2. Instalar dependencias: `npm install`
+3. Crear `.env.local` a partir de `.env.example` con tu API key de OpenWeatherMap: `OWM_KEY=...`
+4. Ejecutar: `npm run dev` y abrir `http://localhost:5173/`.
 
-1. Clonar este repositorio: `git clone https://github.com/fabianbm15/Weather-App.git`
+En desarrollo, Vite sirve `/api/owm` con la misma lógica que la función de Vercel.
 
-2. Instalar las dependencias del frontend: `cd client && npm install`
+## Despliegue en Vercel
 
-3. Instalar las dependencias del backend: `cd api && npm install`
-
-4. Ejecutar el backend: `npm start`
-   
-5. Ejecutar el frontend: `npm run dev`
-
-6. Acceder a la aplicación a través de `http://localhost:5173/` en el navegador.
-
-## Contribución
-
-Si estás interesado en contribuir al proyecto, eres bienvenido a enviar pull requests. También puedes contactar al equipo de desarrollo para discutir nuevas funcionalidades o reportar problemas a través de las siguientes vías de contacto.
+- **Root Directory:** la raíz del repositorio.
+- **Variable de entorno:** `OWM_KEY` con tu API key de OpenWeatherMap.
 
 ## Equipo de desarrollo
 
 - Carlos Fabian Melgarejo Agudelo: [GitHub](https://github.com/fabianbm15)
-
-
