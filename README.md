@@ -28,7 +28,7 @@ Puedes ver una demostración en vivo de la aplicación aquí: [deploy](https://w
 ## Estructura
 
 ```
-api/            Proxy hacia OpenWeatherMap (función de Vercel + lógica compartida en _owm.ts)
+api/            Proxy hacia OpenWeatherMap (función de Vercel, también usada por Vite en desarrollo)
 src/lib/        Datos del clima, íconos, escena animada y cálculo de la vista
 src/components/ Componentes de la página
 vercel.json     Reescribe /api/owm/* hacia la función
