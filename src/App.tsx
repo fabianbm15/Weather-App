@@ -72,13 +72,13 @@ export default function App() {
   // Arranque: última ciudad vista, o la ciudad por defecto.
   useEffect(() => {
     const saved = read<Place>("clima-place");
-    if (saved && saved.lat != null) {
-      load(saved, unit);
-      return;
-    }
-    W.search(DEFAULT_CITY)
-      .catch(() => [])
-      .then((r) => load(r[0] || W.cities()[0], unit));
+    const start: Promise<Place> =
+      saved && saved.lat != null
+        ? Promise.resolve(saved)
+        : W.search(DEFAULT_CITY)
+            .catch(() => [])
+            .then((r) => r[0] || W.cities()[0]);
+    start.then((p) => load(p, unit));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
