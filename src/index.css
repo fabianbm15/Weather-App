@@ -10,13 +10,33 @@ button, input { font: inherit; color: inherit; }
 a { color: #fff; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* Vidrio oscuro: el brightness() del backdrop oscurece lo que hay detrás (nubes blancas, nieve, niebla)
+   para que el texto blanco mantenga un contraste legible (~4.5:1) sobre cualquier cielo. */
+:root {
+  --glass-bg: rgba(12, 22, 40, .40);
+  --glass-filter: blur(22px) saturate(140%) brightness(.72);
+  --control-bg: rgba(12, 22, 40, .36);
+  --control-bg-hover: rgba(12, 22, 40, .52);
+  --control-filter: blur(16px) brightness(.78);
+  --text-shadow: 0 1px 2px rgba(0, 10, 25, .25);
+}
+@media (prefers-contrast: more) {
+  :root { --glass-bg: rgba(8, 16, 30, .72); --control-bg: rgba(8, 16, 30, .7); --control-bg-hover: rgba(8, 16, 30, .85); }
+}
 .glass {
-  background: rgba(12, 22, 40, .30);
+  background: var(--glass-bg);
   border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 24px;
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
   box-shadow: 0 10px 30px rgba(5, 12, 28, .18);
+  text-shadow: var(--text-shadow);
+}
+.control {
+  background: var(--control-bg);
+  border: 1px solid rgba(255, 255, 255, .24);
+  backdrop-filter: var(--control-filter);
+  -webkit-backdrop-filter: var(--control-filter);
 }
 .card { padding: 20px; }
 .cap {
@@ -25,10 +45,11 @@ a { color: #fff; }
 }
 .ibtn {
   width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .12);
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .24); background: var(--control-bg);
+  backdrop-filter: var(--control-filter); -webkit-backdrop-filter: var(--control-filter);
   cursor: pointer; transition: background .2s, transform .2s; flex: none;
 }
-.ibtn:hover { background: rgba(255, 255, 255, .24); }
+.ibtn:hover { background: var(--control-bg-hover); }
 .ibtn:active { transform: scale(.94); }
 :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .35) transparent; }
@@ -39,10 +60,11 @@ a { color: #fff; }
 .hero3d { transition: transform .25s ease-out; filter: drop-shadow(0 26px 30px rgba(4, 14, 34, .35)); will-change: transform; }
 .chip {
   display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .1); cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .24); background: var(--control-bg); cursor: pointer;
+  backdrop-filter: var(--control-filter); -webkit-backdrop-filter: var(--control-filter);
   white-space: nowrap; font-size: 14px; font-weight: 500; flex: none;
 }
-.chip:hover { background: rgba(255, 255, 255, .22); }
+.chip:hover { background: var(--control-bg-hover); }
 .tile { padding: 18px; border-radius: 22px; display: flex; flex-direction: column; gap: 8px; min-height: 168px; min-width: 0; }
 .wide { grid-column: span 2; }
 .big { font-size: 34px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; }
@@ -60,6 +82,33 @@ a { color: #fff; }
 }
 .result:hover, .result:focus-visible { background: rgba(255, 255, 255, .12); }
 input::placeholder { color: rgba(255, 255, 255, .72); }
+/* El bloque principal va directo sobre el cielo: sombra suave para que se lea sobre nubes claras. */
+.hero-col { text-shadow: 0 1px 3px rgba(0, 12, 30, .45), 0 0 22px rgba(0, 12, 30, .3); }
 @media (min-width: 1000px) { .hero-col { position: sticky; top: 20px; } }
-@media (max-width: 560px) { .wide { grid-column: auto; } .card { padding: 16px; } .hide-sm { display: none; } }
+@media (max-width: 560px) {
+  .wide { grid-column: auto; } .card { padding: 16px; } .hide-sm { display: none; }
+  .day-row { grid-template-columns: minmax(52px, 1fr) 34px 28px 28px minmax(40px, 2fr) 30px; gap: 6px; }
+}
 @media (prefers-reduced-motion: reduce) { .float, .ping { animation: none; } .hero3d { transition: none; } }
+
+/* Mapa del clima (Leaflet) con estilo oscuro */
+.weather-map { background: #15223a; font: inherit; }
+.weather-map .leaflet-control-zoom { border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px; overflow: hidden; box-shadow: none; }
+.weather-map .leaflet-control-zoom a {
+  width: 34px; height: 34px; line-height: 32px; background: rgba(10, 18, 32, .78); color: #fff;
+  border-bottom-color: rgba(255, 255, 255, .18);
+}
+.weather-map .leaflet-control-zoom a:hover { background: rgba(10, 18, 32, .95); }
+.weather-map .leaflet-control-zoom a.leaflet-disabled { color: rgba(255, 255, 255, .35); background: rgba(10, 18, 32, .6); }
+.weather-map .leaflet-control-attribution { background: rgba(10, 18, 32, .6); color: rgba(255, 255, 255, .85); font-size: 10px; border-bottom-left-radius: 6px; }
+.weather-map .leaflet-control-attribution a { color: #fff; }
+.weather-map:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.map-pin { position: relative; }
+.map-dot {
+  position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 4px solid #2f84ff; box-sizing: border-box;
+}
+.map-label {
+  position: absolute; left: 0; top: 14px; transform: translateX(-50%); padding: 3px 9px; border-radius: 999px;
+  background: rgba(10, 18, 32, .78); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap;
+}

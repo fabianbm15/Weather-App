@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { proxyOwm } from "./api/owm";
+import { proxyOwm } from "./api/owm.ts";
 
 // En desarrollo, sirve /api/owm/* con la misma lógica que la función de Vercel.
 function owmDevProxy(key: string | undefined): Plugin {

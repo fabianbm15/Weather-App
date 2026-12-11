@@ -308,6 +308,18 @@ export async function search(q: string): Promise<Place[]> {
   }
 }
 
+/** Ubicación aproximada por IP (función /api/geo de Vercel). null si no está disponible, p. ej. en desarrollo. */
+export async function ipLocation(): Promise<{ lat: number; lon: number } | null> {
+  try {
+    const r = await fetch("/api/geo");
+    if (!r.ok) return null;
+    const j = (await r.json()) as { lat?: number; lon?: number };
+    return typeof j.lat === "number" && typeof j.lon === "number" ? { lat: j.lat, lon: j.lon } : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function reverse(lat: number, lon: number): Promise<Pick<Place, "name" | "region">> {
   try {
     const r = await get<OwmGeo[]>("/geo/1.0/reverse", { lat, lon, limit: 1 });

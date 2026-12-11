@@ -58,7 +58,7 @@ export default function Header({ metric, onPick, onLocate, onRefresh, onUnit }: 
         <label htmlFor="clima-q" className="sr-only">
           Buscar ciudad
         </label>
-        <Icon name="search" size={18} stroke={2} style={{ position: "absolute", left: 16, top: 13, opacity: 0.85 }} />
+        <Icon name="search" size={18} stroke={2} style={{ position: "absolute", left: 16, top: 13, opacity: 0.85, zIndex: 1, pointerEvents: "none" }} />
         <input
           id="clima-q"
           value={q}
@@ -72,17 +72,14 @@ export default function Header({ metric, onPick, onLocate, onRefresh, onUnit }: 
           }}
           placeholder="Buscar ciudad…"
           autoComplete="off"
+          className="control"
           style={{
             width: "100%",
             height: 44,
             padding: "0 16px 0 44px",
             borderRadius: 999,
-            border: "1px solid rgba(255,255,255,.24)",
-            background: "rgba(255,255,255,.14)",
             outline: "none",
             fontSize: 15,
-            backdropFilter: "blur(16px)",
-            WebkitBackdropFilter: "blur(16px)",
           }}
         />
         {hasResults && (
@@ -123,7 +120,8 @@ export default function Header({ metric, onPick, onLocate, onRefresh, onUnit }: 
       <div
         role="group"
         aria-label="Unidades de temperatura"
-        style={{ display: "flex", padding: 3, borderRadius: 999, background: "rgba(255,255,255,.12)", border: "1px solid rgba(255,255,255,.22)", flex: "none" }}
+        className="control"
+        style={{ display: "flex", padding: 3, borderRadius: 999, flex: "none" }}
       >
         <button onClick={() => onUnit("C")} aria-pressed={metric} style={unitBtn(metric)}>
           °C

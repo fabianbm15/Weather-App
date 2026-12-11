@@ -79,6 +79,7 @@ export default function Hero({ place, view: v, kind, night, metric, status, demo
         </div>
         <div
           role="status"
+          className="control"
           style={{
             marginTop: 16,
             display: "inline-flex",
@@ -86,9 +87,8 @@ export default function Hero({ place, view: v, kind, night, metric, status, demo
             gap: 8,
             padding: "6px 12px",
             borderRadius: 999,
-            background: "rgba(255,255,255,.13)",
-            border: "1px solid rgba(255,255,255,.18)",
             fontSize: 13,
+            textShadow: "none",
           }}
         >
           <span style={{ width: 8, height: 8, borderRadius: "50%", background: demo ? "#ffd23f" : "#4cd97b" }} />

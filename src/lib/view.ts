@@ -1,5 +1,5 @@
 // Convierte el modelo del clima en los textos, colores y geometrías que pinta la página.
-import { API_BASE, LABEL, cap, moon, type Kind, type Model, type Place } from "./weatherData";
+import { LABEL, cap, moon, type Kind, type Model, type Place } from "./weatherData";
 import { moonIcon, weatherIcon } from "./weatherIcons";
 
 export const SKY: Record<Kind, [string, string]> = {
@@ -67,13 +67,6 @@ export interface DayView {
   showNow: boolean;
   nowLeft: string;
 }
-export interface Tile {
-  key: string;
-  dx: number;
-  dy: number;
-  src: string;
-}
-
 export interface View {
   temp: string | number;
   condition: string;
@@ -125,8 +118,6 @@ export interface View {
   moonName: string;
   moonIll: string;
   moonNext: string;
-  tiles: Tile[];
-  overlays: Tile[];
 }
 
 const EMPTY: View = {
@@ -138,8 +129,7 @@ const EMPTY: View = {
   pV: "—", pDash: "0 100", pNote: "", aqiV: "—", aqiLabel: "Sin datos", aqiNote: "", aqiLeft: "10%", aqiColor: "#4cd97b", comps: [],
   visV: "—", visNote: "", cloudV: "—", cloudPct: "0%", cloudNote: "", rainV: "—", rainNote: "",
   moonIcon: "", moonName: "—", moonIll: "", moonNext: "",
-  tiles: [], overlays: [],
-};
+  };
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const r = (v: number | null | undefined) => (v == null || isNaN(v) ? "—" : Math.round(v));
@@ -148,7 +138,7 @@ const dur = (sec: number) => {
   return Math.floor(mins / 60) + " h " + (mins % 60) + " min";
 };
 
-export function buildView(m: Model | null, place: Place | null, metric: boolean, layerId: LayerId): View {
+export function buildView(m: Model | null, place: Place | null, metric: boolean): View {
   if (!m || !place) return EMPTY;
   const v: View = { ...EMPTY };
   const tz = m.tz;
@@ -333,26 +323,5 @@ export function buildView(m: Model | null, place: Place | null, metric: boolean,
   v.moonIll = Math.round(mp.illum * 100) + "% iluminada";
   v.moonNext = mp.toFull < 1 ? "Luna llena hoy." : "Luna llena en " + Math.round(mp.toFull) + " días.";
 
-  // Mapa: teselas 3x5 alrededor del punto (CARTO + capa de OpenWeather Maps 1.0 servida por el proxy)
-  const z = 7,
-    N = 1 << z,
-    la = (place.lat * Math.PI) / 180;
-  const xt = ((place.lon + 180) / 360) * N,
-    yt = ((1 - Math.log(Math.tan(la) + 1 / Math.cos(la)) / Math.PI) / 2) * N;
-  const fx = Math.floor(xt),
-    fy = Math.floor(yt);
-  v.tiles = [];
-  v.overlays = [];
-  for (let j = -1; j <= 1; j++)
-    for (let i = -2; i <= 2; i++) {
-      const x = (((fx + i) % N) + N) % N,
-        y = fy + j;
-      if (y < 0 || y >= N) continue;
-      const dx = Math.round((fx + i - xt) * 256),
-        dy = Math.round((y - yt) * 256),
-        key = i + "," + j;
-      v.tiles.push({ key, dx, dy, src: "https://basemaps.cartocdn.com/dark_all/" + z + "/" + x + "/" + y + ".png" });
-      v.overlays.push({ key, dx, dy, src: API_BASE + "/map/" + layerId + "/" + z + "/" + x + "/" + y + ".png" });
-    }
   return v;
 }

@@ -16,13 +16,13 @@ export default function SavedCities({ cities, isCurrent, canSave, onPick, onRemo
       {cities.map((c) => (
         <span
           key={`${c.lat},${c.lon}`}
+          className={isCurrent(c) ? undefined : "control"}
           style={{
             display: "inline-flex",
             alignItems: "center",
             flex: "none",
             borderRadius: 999,
-            background: isCurrent(c) ? "rgba(255,255,255,.28)" : "rgba(255,255,255,.1)",
-            border: "1px solid rgba(255,255,255,.22)",
+            ...(isCurrent(c) ? { background: "#fff", color: "#14233d", border: "1px solid #fff" } : {}),
           }}
         >
           <button
