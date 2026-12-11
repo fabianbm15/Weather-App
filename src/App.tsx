@@ -9,6 +9,7 @@ import Hero from "./components/Hero";
 import { Summary, Hourly, Daily } from "./components/Forecast";
 import Tiles from "./components/Tiles";
 import WeatherMap from "./components/WeatherMap";
+import Author from "./components/Author";
 
 type Unit = "C" | "F";
 
@@ -226,6 +227,7 @@ export default function App() {
             <Daily view={view} />
             <Tiles view={view} metric={metric} />
             <WeatherMap place={place} layer={layer} onLayer={setLayer} />
+            <Author />
             <footer
               style={{
                 display: "flex",
